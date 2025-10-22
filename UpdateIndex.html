@@ -1,0 +1,681 @@
+import { useState, useEffect } from "react"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent } from "@/components/ui/card"
+import { Sparkles, Zap, Heart, Waves, ChevronRight, Star, TrendingUp, Leaf, FlaskConical, ShoppingCart, ArrowUp } from "lucide-react"
+
+const MOODS = {
+  relax: {
+    name: "Relax & Unwind",
+    icon: Waves,
+    color: "#A855F7",
+    bgColor: "#FFFFFF",
+    textColor: "#000000",
+    gradient: "from-purple-400 via-violet-500 to-fuchsia-500",
+    tagline: "Your 8pm ritual, bottled",
+    hook: "Melt tension in 90 seconds",
+    proof: "Clinical aromatherapy blend",
+    vibe: "Soft florals + warm vanilla",
+    moment: "Post-work wind down, Sunday reset, pre-sleep ritual",
+    notes: ["Lavender absolute", "Chamomile", "Vanilla bean"],
+    testimonial: "I spray this after Zoom hell and my shoulders literally drop. It's instant.",
+    handle: "@sarahwfh",
+    productImage: "https://static.wixstatic.com/media/c67867_5f5e9c8e8b7a4e9bb5f5c8e8b7a4e9b~mv2.png"
+  },
+  invigorate: {
+    name: "Invigorate & Recharge",
+    icon: Zap,
+    color: "#F97316",
+    bgColor: "#FFFFFF",
+    textColor: "#000000",
+    gradient: "from-orange-400 via-amber-500 to-rose-400",
+    tagline: "Unstuck energy in a bottle",
+    hook: "Beat the 2pm slump without caffeine",
+    proof: "Citrus compounds proven to boost alertness",
+    vibe: "Bright citrus + grounded cedar",
+    moment: "Morning routine, mid-day reset, pre-workout",
+    notes: ["Bergamot zest", "Grapefruit", "Cedarwood"],
+    testimonial: "Better than my third coffee. I keep one at my desk and one in my gym bag.",
+    handle: "@mikefitness",
+    productImage: "https://static.wixstatic.com/media/c67867_2f5e9c8e8b7a4e9bb5f5c8e8b7a4e9c~mv2.png"
+  },
+  happy: {
+    name: "Happy & Blissful",
+    icon: Heart,
+    color: "#FBBF24",
+    bgColor: "#FFFFFF",
+    textColor: "#000000",
+    gradient: "from-yellow-300 via-amber-400 to-orange-400",
+    tagline: "Good vibes, real chemistry",
+    hook: "Turn any room into the fun room",
+    proof: "Mood-lifting accords tested in real homes",
+    vibe: "Juicy lychee + bright jasmine",
+    moment: "Friend hangs, date night prep, creative sessions",
+    notes: ["Lychee", "Jasmine tea", "Soft musk"],
+    testimonial: "My roommate asked what candle I was burning. It's not a candle. It's this.",
+    handle: "@jennynyc",
+    productImage: "https://static.wixstatic.com/media/c67867_1f5e9c8e8b7a4e9bb5f5c8e8b7a4e9a~mv2.png"
+  },
+  rested: {
+    name: "Rested & Refreshed",
+    icon: Sparkles,
+    color: "#3B82F6",
+    bgColor: "#000000",
+    textColor: "#FFFFFF",
+    gradient: "from-blue-400 via-cyan-400 to-indigo-500",
+    tagline: "Mental refresh button",
+    hook: "Clear brain fog in minutes",
+    proof: "Eucalyptus + mint clinically shown to enhance focus",
+    vibe: "Cool mint + clean eucalyptus",
+    moment: "Study sessions, deep work, post-gym clarity",
+    notes: ["Eucalyptus", "Mint leaf", "Ambroxan"],
+    testimonial: "I spray this before I write. It's like hitting reset on my brain.",
+    handle: "@alexwrites",
+    productImage: "https://static.wixstatic.com/media/c67867_4f5e9c8e8b7a4e9bb5f5c8e8b7a4e9d~mv2.png"
+  }
+}
+
+export default function WizardMoodScentzRedesign() {
+  const [mood, setMood] = useState("relax")
+  const [scrolled, setScrolled] = useState(false)
+  const [showBackToTop, setShowBackToTop] = useState(false)
+  const m = MOODS[mood]
+  const Icon = m.icon
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50)
+      setShowBackToTop(window.scrollY > 400)
+    }
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const headerScrollBg = m.bgColor === "#FFFFFF" 
+    ? "bg-white/95 backdrop-blur-xl border-b border-black/10 shadow-lg" 
+    : "bg-black/95 backdrop-blur-xl border-b border-white/10 shadow-lg"
+
+  return (
+    <div className="min-h-screen overflow-x-hidden transition-colors duration-700" style={{ backgroundColor: m.bgColor, color: m.textColor }}>
+      {/* Sticky Header with Mood Selector */}
+      <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? headerScrollBg : 'bg-transparent'}`}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4">
+          <div className="flex items-center justify-between gap-4 mb-3">
+            <div className="flex items-center gap-3">
+              <div className={`w-10 h-10 rounded-full bg-gradient-to-br ${m.gradient} flex items-center justify-center`}>
+                <Sparkles className="w-5 h-5 text-white" />
+              </div>
+              <span className="font-bold text-lg hidden sm:inline">Wizard Wellness</span>
+            </div>
+            <Button size="sm" style={{ backgroundColor: m.color }} className="text-white hover:opacity-90 font-semibold">
+              <ShoppingCart className="w-4 h-4 mr-2" />
+              Shop Now
+            </Button>
+          </div>
+          
+          {/* Mood Selector in Header */}
+          <div className="flex flex-col items-center gap-2">
+            <p className="text-xs opacity-70 text-center">Select one to change the vibe of the site ✨</p>
+            <div className="flex flex-wrap gap-2 justify-center">
+              {Object.entries(MOODS).map(([key, data]) => {
+                const MoodIcon = data.icon
+                return (
+                  <button
+                    key={key}
+                    onClick={() => setMood(key)}
+                    style={{ 
+                      backgroundColor: mood === key ? data.color : 'transparent',
+                      borderColor: data.color,
+                      color: mood === key ? '#FFFFFF' : data.color
+                    }}
+                    className={`px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 flex items-center gap-1.5 border-2 ${
+                      mood === key ? 'scale-105 shadow-lg' : 'hover:scale-105'
+                    }`}
+                  >
+                    <MoodIcon className="w-3 h-3 sm:w-4 sm:h-4" />
+                    <span className="hidden sm:inline">{data.name.split(' ')[0]}</span>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="relative pt-48 sm:pt-44 pb-20 px-4 sm:px-6 overflow-hidden">
+        <div className={`absolute inset-0 bg-gradient-to-br ${m.gradient} opacity-10 transition-all duration-700`} />
+        
+        <div className="max-w-7xl mx-auto relative">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Left: Product Image - WIDESCREEN BANNER with REAL PRODUCT */}
+            <div className="relative lg:col-span-2">
+              <div className={`absolute inset-0 bg-gradient-to-br ${m.gradient} rounded-3xl blur-3xl opacity-20`} />
+              <div className="relative aspect-[21/9] w-full rounded-2xl overflow-hidden shadow-2xl" style={{ background: `linear-gradient(135deg, ${m.color}08, ${m.color}03)` }}>
+                <div className="w-full h-full flex items-center justify-center p-4 sm:p-8">
+                  <img 
+                    src={m.productImage}
+                    alt={`${m.name} Bottle`}
+                    className="h-full w-auto object-contain max-h-[400px] drop-shadow-2xl"
+                  />
+                </div>
+                <div className={`absolute top-4 right-4 px-4 py-2 rounded-full bg-gradient-to-r ${m.gradient} text-white font-bold text-sm shadow-lg`}>
+                  <TrendingUp className="w-4 h-4 inline mr-1" />
+                  Trending
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Content - NOW FULL WIDTH BELOW BANNER */}
+            <div className="hidden">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Static Page Navigator */}
+      <section className="py-4 px-4 sm:px-6 sticky top-[160px] sm:top-[145px] z-40 transition-colors duration-700 border-b" style={{ backgroundColor: m.bgColor, borderColor: m.bgColor === "#FFFFFF" ? "#00000010" : "#FFFFFF10" }}>
+        <div className="max-w-4xl mx-auto">
+          <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
+            <button
+              onClick={() => document.getElementById('brand-pillars')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+              className="px-4 py-2 rounded-full text-sm font-semibold transition-all hover:scale-105 hover:shadow-lg border-2"
+              style={{ 
+                borderColor: m.color,
+                color: m.color,
+                backgroundColor: 'transparent'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = m.color
+                e.currentTarget.style.color = '#FFFFFF'
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = 'transparent'
+                e.currentTarget.style.color = m.color
+              }}
+            >
+              Why Trust Us?
+            </button>
+            <button
+              onClick={() => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+              className="px-4 py-2 rounded-full text-sm font-semibold transition-all hover:scale-105 hover:shadow-lg border-2"
+              style={{ 
+                borderColor: m.color,
+                color: m.color,
+                backgroundColor: 'transparent'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = m.color
+                e.currentTarget.style.color = '#FFFFFF'
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = 'transparent'
+                e.currentTarget.style.color = m.color
+              }}
+            >
+              How It Works
+            </button>
+            <button
+              onClick={() => document.getElementById('real-people')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+              className="px-4 py-2 rounded-full text-sm font-semibold transition-all hover:scale-105 hover:shadow-lg border-2"
+              style={{ 
+                borderColor: m.color,
+                color: m.color,
+                backgroundColor: 'transparent'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = m.color
+                e.currentTarget.style.color = '#FFFFFF'
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = 'transparent'
+                e.currentTarget.style.color = m.color
+              }}
+            >
+              The Proof
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Content Below Navigator */}
+      <section className="py-12 px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="space-y-6">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border-2 mx-auto" style={{ borderColor: m.color, backgroundColor: `${m.color}20` }}>
+              <Icon className="w-4 h-4" style={{ color: m.color }} />
+              <span className="font-semibold" style={{ color: m.color }}>{m.tagline}</span>
+            </div>
+
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight text-center">
+              More Than Fragrance—
+              <span className="block mt-2" style={{ color: m.color }}>
+                Mood Transformation
+              </span>
+            </h1>
+
+            <p className="text-xl sm:text-2xl opacity-80 font-medium text-center max-w-3xl mx-auto">
+              {m.hook}
+            </p>
+
+            <div className="flex items-start gap-3 p-4 rounded-2xl border-2 max-w-2xl mx-auto" style={{ borderColor: `${m.color}40`, backgroundColor: `${m.color}10` }}>
+              <Star className="w-5 h-5 mt-1 flex-shrink-0" style={{ color: m.color }} />
+              <div>
+                <div className="font-semibold">{m.proof}</div>
+                <div className="text-sm opacity-60 mt-1">{m.vibe}</div>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-3 pt-4 justify-center">
+              <Button size="lg" style={{ backgroundColor: m.color }} className="text-white hover:opacity-90 font-bold text-lg px-8">
+                Add to Cart — $24.99
+              </Button>
+              <Button size="lg" className="border-2 hover:opacity-80 font-semibold" style={{ borderColor: m.color, color: m.color, backgroundColor: 'transparent' }}>
+                See It In Action
+                <ChevronRight className="w-4 h-4 ml-1" />
+              </Button>
+            </div>
+
+            <div className="flex items-center justify-center gap-6 pt-2 text-sm opacity-60">
+              <div className="flex items-center gap-1">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                ))}
+                <span className="ml-2">4.8/5 (2.3k reviews)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Brand Pillars - Mobile-first, compact design */}
+      <section id="brand-pillars" className="py-12 px-4 sm:px-6 scroll-mt-[220px] sm:scroll-mt-[200px]">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-2xl sm:text-3xl font-bold text-center mb-6">
+            Why Trust Us?
+          </h2>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4">
+            <Card className="border hover:shadow-lg transition-all cursor-pointer group overflow-hidden" style={{ borderColor: `${m.color}40`, backgroundColor: m.bgColor }}>
+              <CardContent className="p-3 lg:p-4">
+                <div className="w-12 h-12 rounded-full mb-2 flex items-center justify-center mx-auto" style={{ backgroundColor: `${m.color}20` }}>
+                  <Heart className="w-6 h-6" style={{ color: m.color }} />
+                </div>
+                <h3 className="text-sm lg:text-base font-bold mb-1 text-center">Wellness</h3>
+                <p className="opacity-70 text-xs text-center mb-2">
+                  Science-backed aromatherapy
+                </p>
+                <Button variant="link" className="p-0 h-auto font-semibold text-xs mx-auto block" style={{ color: m.color }}>
+                  Learn More
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Card className="border hover:shadow-lg transition-all cursor-pointer group overflow-hidden" style={{ borderColor: `${m.color}40`, backgroundColor: m.bgColor }}>
+              <CardContent className="p-3 lg:p-4">
+                <div className="w-12 h-12 rounded-full mb-2 flex items-center justify-center mx-auto" style={{ backgroundColor: `${m.color}20` }}>
+                  <FlaskConical className="w-6 h-6" style={{ color: m.color }} />
+                </div>
+                <h3 className="text-sm lg:text-base font-bold mb-1 text-center">Technology</h3>
+                <p className="opacity-70 text-xs text-center mb-2">
+                  Advanced scent diffusion
+                </p>
+                <Button variant="link" className="p-0 h-auto font-semibold text-xs mx-auto block" style={{ color: m.color }}>
+                  Learn More
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Card className="border hover:shadow-lg transition-all cursor-pointer group overflow-hidden" style={{ borderColor: `${m.color}40`, backgroundColor: m.bgColor }}>
+              <CardContent className="p-3 lg:p-4">
+                <div className="w-12 h-12 rounded-full mb-2 flex items-center justify-center mx-auto" style={{ backgroundColor: `${m.color}20` }}>
+                  <Leaf className="w-6 h-6" style={{ color: m.color }} />
+                </div>
+                <h3 className="text-sm lg:text-base font-bold mb-1 text-center">Eco-Friendly</h3>
+                <p className="opacity-70 text-xs text-center mb-2">
+                  Sustainable ingredients
+                </p>
+                <Button variant="link" className="p-0 h-auto font-semibold text-xs mx-auto block" style={{ color: m.color }}>
+                  Learn More
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Card className="border hover:shadow-lg transition-all cursor-pointer group overflow-hidden" style={{ borderColor: `${m.color}40`, backgroundColor: m.bgColor }}>
+              <CardContent className="p-3 lg:p-4">
+                <div className="w-12 h-12 rounded-full mb-2 flex items-center justify-center mx-auto" style={{ backgroundColor: `${m.color}20` }}>
+                  <Star className="w-6 h-6" style={{ color: m.color }} />
+                </div>
+                <h3 className="text-sm lg:text-base font-bold mb-1 text-center">Quality</h3>
+                <p className="opacity-70 text-xs text-center mb-2">
+                  Premium proven results
+                </p>
+                <Button variant="link" className="p-0 h-auto font-semibold text-xs mx-auto block" style={{ color: m.color }}>
+                  Learn More
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* What's Inside - Moved up in customer journey */}
+      <section className="py-20 px-4 sm:px-6" style={{ backgroundColor: m.bgColor === "#FFFFFF" ? "#F9FAFB" : "#111827" }}>
+        <div className="max-w-6xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-6">
+                Inside {m.name}
+              </h2>
+              <p className="text-lg opacity-70 mb-8">
+                Every ingredient has a job. No fillers, no mystery chemicals.
+              </p>
+
+              <div className="space-y-4">
+                {m.notes.map((note, i) => (
+                  <div key={i} className="flex items-start gap-4 p-4 rounded-xl border-2" style={{ borderColor: `${m.color}40`, backgroundColor: `${m.color}10` }}>
+                    <div className="w-3 h-3 rounded-full mt-2 flex-shrink-0" style={{ backgroundColor: m.color }} />
+                    <div>
+                      <div className="font-semibold">{note}</div>
+                      <div className="text-sm opacity-60 mt-1">
+                        {i === 0 ? "Top note - first impression" : i === 1 ? "Heart note - main character" : "Base note - lasting comfort"}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-8">
+                <Button size="lg" style={{ backgroundColor: m.color }} className="text-white hover:opacity-90 font-bold w-full sm:w-auto">
+                  Add {m.name} to Cart
+                </Button>
+              </div>
+            </div>
+
+            <Card className="border-2 overflow-hidden" style={{ borderColor: `${m.color}40`, backgroundColor: m.bgColor }}>
+              <CardContent className="p-0">
+                <div className="aspect-square overflow-hidden relative" style={{ background: `linear-gradient(135deg, ${m.color}15, ${m.color}05)` }}>
+                  <div className="absolute inset-0 flex items-center justify-center p-8">
+                    <img 
+                      src={m.productImage}
+                      alt={`${m.name} Bottle`}
+                      className="w-full h-full object-contain drop-shadow-2xl"
+                    />
+                  </div>
+                </div>
+                <div className="p-8">
+                  <h3 className="text-2xl font-bold mb-4">Best Used For</h3>
+                  <p className="opacity-80 mb-6">{m.moment}</p>
+                  
+                  <div className="space-y-4 text-sm">
+                    <div className="flex items-start gap-3">
+                      <div className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5" style={{ backgroundColor: `${m.color}20`, color: m.color }}>✓</div>
+                      <span className="opacity-70">Spray 2-3 pumps from 12-18 inches away</span>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <div className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5" style={{ backgroundColor: `${m.color}20`, color: m.color }}>✓</div>
+                      <span className="opacity-70">Safe on most fabrics (spot test first)</span>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <div className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5" style={{ backgroundColor: `${m.color}20`, color: m.color }}>✓</div>
+                      <span className="opacity-70">Lasts 30-90 minutes depending on room size</span>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works - Visual & Clear */}
+      <section className="py-20 px-4 sm:px-6" style={{ backgroundColor: m.bgColor === "#FFFFFF" ? "#F9FAFB" : "#111827" }}>
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl sm:text-4xl font-bold mb-4">
+              Real People, Real Results
+            </h2>
+            <p className="text-lg opacity-70">
+              Don't take our word for it—see what our community is saying
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {Object.values(MOODS).slice(0, 3).map((moodData, i) => {
+              const TestimonialIcon = moodData.icon
+              return (
+                <Card key={i} className="border-2 overflow-hidden" style={{ borderColor: `${m.color}40`, backgroundColor: m.bgColor }}>
+                  <CardContent className="p-0">
+                    <div className="aspect-square relative overflow-hidden" style={{ background: `linear-gradient(135deg, ${moodData.color}30, ${moodData.color}10)` }}>
+                      <div className="absolute inset-0 flex items-center justify-center p-8">
+                        <div className="text-center">
+                          <div className="w-20 h-20 rounded-full mx-auto mb-4 flex items-center justify-center" style={{ backgroundColor: moodData.color }}>
+                            <TestimonialIcon className="w-10 h-10 text-white" />
+                          </div>
+                          <p className="font-bold text-xl mb-2">{moodData.name}</p>
+                          <p className="text-sm opacity-60">{moodData.vibe}</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="p-6">
+                      <div className="flex items-center gap-1 mb-3">
+                        {[...Array(5)].map((_, j) => (
+                          <Star key={j} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                        ))}
+                      </div>
+                      <p className="mb-3 italic opacity-90">"{moodData.testimonial}"</p>
+                      <p className="text-sm opacity-60">{moodData.handle}</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works - Visual & Clear */}
+      <section id="how-it-works" className="py-20 px-4 sm:px-6 scroll-mt-[220px] sm:scroll-mt-[200px]">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl font-bold text-center mb-16">
+            How It Works
+          </h2>
+
+          <div className="space-y-12">
+            {[
+              { 
+                step: "01", 
+                icon: Sparkles,
+                title: "Spray 2-3 pumps", 
+                desc: "Fine mist diffuses evenly throughout your space in seconds. The alcohol-free formula ensures a clean, even dispersion without harsh chemicals.",
+              },
+              { 
+                step: "02", 
+                icon: FlaskConical,
+                title: "Brain recognizes compounds", 
+                desc: "Targeted aromatic accords activate specific mood pathways in your limbic system. Science-backed ingredients work with your body's natural chemistry.",
+              },
+              { 
+                step: "03", 
+                icon: Heart,
+                title: "Feel the shift", 
+                desc: "Most users notice effects within 90 seconds—calmer, energized, or focused. The transformation is subtle but unmistakable.",
+              }
+            ].map((item, i) => {
+              const StepIcon = item.icon
+              return (
+                <div key={i} className={`grid md:grid-cols-5 gap-8 items-center`}>
+                  <div className={`md:col-span-2 ${i % 2 === 1 ? 'md:col-start-4' : ''}`}>
+                    <div className="flex items-center gap-4 mb-4">
+                      <div className="text-5xl font-black opacity-20">
+                        {item.step}
+                      </div>
+                      <div className="w-14 h-14 rounded-full flex items-center justify-center" style={{ backgroundColor: `${m.color}20` }}>
+                        <StepIcon className="w-7 h-7" style={{ color: m.color }} />
+                      </div>
+                    </div>
+                    <h3 className="text-2xl font-bold mb-3">{item.title}</h3>
+                    <p className="text-base opacity-70 leading-relaxed">{item.desc}</p>
+                  </div>
+                  <div className={`md:col-span-3 ${i % 2 === 1 ? 'md:col-start-1 md:row-start-1' : ''}`}>
+                    <div className="rounded-2xl overflow-hidden shadow-xl border-2" style={{ borderColor: `${m.color}40`, background: `linear-gradient(135deg, ${m.color}20, ${m.color}05)` }}>
+                      <div className="aspect-video flex items-center justify-center p-12">
+                        <StepIcon className="w-32 h-32 opacity-40" style={{ color: m.color }} />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Social Proof / UGC Content - Moved after How It Works */}
+      <section className="py-20 px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl font-bold text-center mb-16">
+            How Neuro-Fragrance Actually Works
+          </h2>
+
+          <div className="space-y-12">
+            {[
+              { 
+                step: "01", 
+                icon: Sparkles,
+                title: "Spray 2-3 pumps", 
+                desc: "Fine mist diffuses evenly throughout your space in seconds. The alcohol-free formula ensures a clean, even dispersion without harsh chemicals.",
+              },
+              { 
+                step: "02", 
+                icon: FlaskConical,
+                title: "Brain recognizes compounds", 
+                desc: "Targeted aromatic accords activate specific mood pathways in your limbic system. Science-backed ingredients work with your body's natural chemistry.",
+              },
+              { 
+                step: "03", 
+                icon: Heart,
+                title: "Feel the shift", 
+                desc: "Most users notice effects within 90 seconds—calmer, energized, or focused. The transformation is subtle but unmistakable.",
+              }
+            ].map((item, i) => {
+              const StepIcon = item.icon
+              return (
+                <div key={i} className={`grid md:grid-cols-5 gap-8 items-center`}>
+                  <div className={`md:col-span-2 ${i % 2 === 1 ? 'md:col-start-4' : ''}`}>
+                    <div className="flex items-center gap-4 mb-4">
+                      <div className="text-5xl font-black opacity-20">
+                        {item.step}
+                      </div>
+                      <div className="w-14 h-14 rounded-full flex items-center justify-center" style={{ backgroundColor: `${m.color}20` }}>
+                        <StepIcon className="w-7 h-7" style={{ color: m.color }} />
+                      </div>
+                    </div>
+                    <h3 className="text-2xl font-bold mb-3">{item.title}</h3>
+                    <p className="text-base opacity-70 leading-relaxed">{item.desc}</p>
+                  </div>
+                  <div className={`md:col-span-3 ${i % 2 === 1 ? 'md:col-start-1 md:row-start-1' : ''}`}>
+                    <div className="rounded-2xl overflow-hidden shadow-xl border-2" style={{ borderColor: `${m.color}40`, background: `linear-gradient(135deg, ${m.color}20, ${m.color}05)` }}>
+                      <div className="aspect-video flex items-center justify-center p-12">
+                        <StepIcon className="w-32 h-32 opacity-40" style={{ color: m.color }} />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Social Proof / UGC Content - Moved after How It Works */}
+      <section id="real-people" className="py-20 px-4 sm:px-6 scroll-mt-[220px] sm:scroll-mt-[200px]" style={{ backgroundColor: m.bgColor === "#FFFFFF" ? "#F9FAFB" : "#111827" }}>
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl sm:text-4xl font-bold mb-4">
+              The Proof
+            </h2>
+            <p className="text-lg opacity-70">
+              Real people, real results—see what our community is saying
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {Object.values(MOODS).slice(0, 3).map((moodData, i) => {
+              const TestimonialIcon = moodData.icon
+              return (
+                <Card key={i} className="border-2 overflow-hidden" style={{ borderColor: `${m.color}40`, backgroundColor: m.bgColor }}>
+                  <CardContent className="p-0">
+                    <div className="aspect-square relative overflow-hidden" style={{ background: `linear-gradient(135deg, ${moodData.color}30, ${moodData.color}10)` }}>
+                      <div className="absolute inset-0 flex items-center justify-center p-8">
+                        <div className="text-center">
+                          <div className="w-20 h-20 rounded-full mx-auto mb-4 flex items-center justify-center" style={{ backgroundColor: moodData.color }}>
+                            <TestimonialIcon className="w-10 h-10 text-white" />
+                          </div>
+                          <p className="font-bold text-xl mb-2">{moodData.name}</p>
+                          <p className="text-sm opacity-60">{moodData.vibe}</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="p-6">
+                      <div className="flex items-center gap-1 mb-3">
+                        {[...Array(5)].map((_, j) => (
+                          <Star key={j} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                        ))}
+                      </div>
+                      <p className="mb-3 italic opacity-90">"{moodData.testimonial}"</p>
+                      <p className="text-sm opacity-60">{moodData.handle}</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-24 px-4 sm:px-6 relative overflow-hidden">
+        <div className={`absolute inset-0 bg-gradient-to-br ${m.gradient} opacity-20`} />
+        <div className="max-w-4xl mx-auto text-center relative">
+          <h2 className="text-4xl sm:text-5xl font-black mb-6">
+            Ready to Transform Your Space?
+          </h2>
+          <p className="text-xl opacity-80 mb-8">
+            Join 10,000+ people who've upgraded their mood routine
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button size="lg" style={{ backgroundColor: m.color }} className="text-white hover:opacity-90 font-bold text-lg px-10">
+              Shop All Moods
+            </Button>
+            <Button size="lg" className="border-2 hover:opacity-80 font-semibold text-lg" style={{ borderColor: m.color, color: m.color, backgroundColor: 'transparent' }}>
+              Try the Quiz
+            </Button>
+          </div>
+          <p className="text-sm opacity-60 mt-6">Free shipping on orders over $40 • 30-day happiness guarantee</p>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t py-12 px-4 sm:px-6 text-center text-sm opacity-50" style={{ borderColor: m.bgColor === "#FFFFFF" ? "#00000020" : "#FFFFFF20" }}>
+        <p>© 2025 Wizard Wellness. All rights reserved.</p>
+        <p className="mt-2">Made for humans who care about what they put in their space.</p>
+      </footer>
+
+      {/* Back to Top Button */}
+      {showBackToTop && (
+        <button
+          onClick={scrollToTop}
+          className="fixed bottom-6 right-6 w-12 h-12 rounded-full shadow-2xl flex items-center justify-center transition-all duration-300 hover:scale-110 z-50"
+          style={{ backgroundColor: m.color }}
+          aria-label="Back to top"
+        >
+          <ArrowUp className="w-6 h-6 text-white" />
+        </button>
+      )}
+    </div>
+  )
+}
